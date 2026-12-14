@@ -14,6 +14,9 @@ if (entry.length < 1 || entry.length > 200) {
 if (wordCount > 25) {
   throw new Error(`entry must be 25 words or fewer, got ${wordCount}`);
 }
+if (!entry.trim() || /[\r\n]/.test(entry)) {
+  throw new Error("entry must be a single non-empty line");
+}
 
 const outputPath = "/output/entry.txt";
 mkdirSync(dirname(outputPath), { recursive: true });
